@@ -18,6 +18,8 @@ export interface UnitsListingProps {
   onViewChange?: (v: ViewMode) => void
   enableViewToggle?: boolean
   showUnitTypeFilter?: boolean
+  /** Shows the building selector when units carry at least two distinct `building` values */
+  showBuildingFilter?: boolean
   pageSize?: number
   skeletonCount?: number
   priceStep?: number

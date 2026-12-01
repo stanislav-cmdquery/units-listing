@@ -10,7 +10,8 @@ import { formatUSD } from '../../utils/formatPrice'
 import { Tooltip } from '../../ui/Tooltip/Tooltip'
 import './UnitsTable.css'
 
-type SortKey = 'unit' | 'beds' | 'baths' | 'price' | 'promo'
+type SortKey = 'unit' | 'building' | 'beds' | 'baths' | 'price' | 'promo'
+// 'building' only keys the (non-sortable) column; it never reaches getSortValue
 type SortDir = 'asc' | 'desc'
 type SortState = { key: SortKey; dir: SortDir }
 
@@ -23,10 +24,13 @@ type Column = {
   label: string
   align?: 'left' | 'right' | 'center'
   mobileHide?: boolean
+  sortable?: boolean
 }
 
 const COLUMNS: Column[] = [
   { key: 'unit', label: 'Unit', align: 'left' },
+  // Shown only when units carry a building; label comes from `labels.buildingLabel`
+  { key: 'building', label: 'Building', align: 'left', mobileHide: true, sortable: false },
   { key: 'beds', label: 'Type', align: 'left' },
   { key: 'baths', label: 'Bath', align: 'left', mobileHide: true },
   { key: 'price', label: 'Price', align: 'left' },
@@ -174,11 +178,21 @@ function formatPriceCell(unit: Unit, labels: UnitsListingLabels) {
 }
 
 export function UnitsTable({ units }: Props) {
-  const { labels, onBookTour, renderBookTourModal } = useUnitsListingConfig()
+  const { labels, onBookTour, renderBookTourModal, showBuilding } = useUnitsListingConfig()
   const [sort, setSort] = useState<SortState>({ key: 'unit', dir: 'asc' })
   const [openUnit, setOpenUnit] = useState<Unit | null>(null)
 
   const sortedUnits = useMemo(() => [...units].sort((a, b) => compareUnits(a, b, sort)), [units, sort])
+
+  // Single-building listings keep the old table without an empty Building column
+  const hasBuilding = useMemo(() => showBuilding && units.some((u) => u.building), [showBuilding, units])
+  const columns = useMemo(
+    () =>
+      COLUMNS.filter((col) => col.key !== 'building' || hasBuilding).map((col) =>
+        col.key === 'building' ? { ...col, label: labels.buildingLabel } : col
+      ),
+    [hasBuilding, labels.buildingLabel]
+  )
 
   const handleHeaderClick = (key: SortKey) => {
     setSort((prev) => (prev.key === key ? { key, dir: prev.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' }))
@@ -194,8 +208,21 @@ export function UnitsTable({ units }: Props) {
       <table className="ul-table-table">
         <thead>
           <tr>
-            {COLUMNS.map((col) => {
+            {columns.map((col) => {
               const isActive = sort.key === col.key
+              const thClassName = clsx(
+                'ul-table-th',
+                col.align === 'right' && 'ul-table-align-right',
+                col.align === 'center' && 'ul-table-align-center',
+                col.mobileHide && 'ul-table-hide-mobile'
+              )
+              if (col.sortable === false) {
+                return (
+                  <th key={col.key} className={thClassName}>
+                    <span className="ul-table-header-label">{col.label}</span>
+                  </th>
+                )
+              }
               return (
                 <th
                   key={col.key}
@@ -235,6 +262,11 @@ export function UnitsTable({ units }: Props) {
           {sortedUnits.map((unit) => (
             <tr key={unit.id} className="ul-table-row">
               <td className={clsx('ul-table-td', 'ul-table-unit-cell')}>{unit.unitNumber || '—'}</td>
+              {hasBuilding && (
+                <td className={clsx('ul-table-td', 'ul-table-building-cell', 'ul-table-hide-mobile')}>
+                  {unit.building || '—'}
+                </td>
+              )}
               <td className="ul-table-td">
                 <span className="ul-table-hide-mobile">{getTypeLabel(unit.beds)}</span>
                 <div className={clsx('ul-table-mobile-bed-bath', 'ul-table-hide-desktop')}>

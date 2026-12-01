@@ -19,6 +19,7 @@ export function UnitsListing({
   skeletonCount = 10,
   priceStep = 50,
   showUnitTypeFilter = false,
+  showBuildingFilter = false,
   labels,
   theme,
   themeVars,
@@ -42,9 +43,9 @@ export function UnitsListing({
   )
 
   const providerValue = useMemo(
-    () => ({ labels, ImageComponent, CopyIconComponent, motion, pageSize, skeletonCount, priceStep, onBookTour, renderBookTourModal }),
+    () => ({ labels, showBuilding: showBuildingFilter, ImageComponent, CopyIconComponent, motion, pageSize, skeletonCount, priceStep, onBookTour, renderBookTourModal }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [labels, ImageComponent, CopyIconComponent, motion, pageSize, skeletonCount, priceStep, onBookTour, renderBookTourModal]
+    [labels, showBuildingFilter, ImageComponent, CopyIconComponent, motion, pageSize, skeletonCount, priceStep, onBookTour, renderBookTourModal]
   )
 
   const renderCard = useCallback(
@@ -73,6 +74,7 @@ export function UnitsListing({
           header={header}
           pageSize={pageSize}
           showUnitTypeFilter={showUnitTypeFilter}
+          showBuildingFilter={showBuildingFilter}
           renderCard={renderCard}
           renderSkeletons={renderSkeletons}
           renderTable={renderTable}

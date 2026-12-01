@@ -31,5 +31,7 @@ export interface Unit {
   concession?: UnitConcession | null
   leaseTerm?: number | string | null
   outdoor?: string | null
+  /** Display name of the building the unit belongs to; enables the building filter, card tag and table column. */
+  building?: string | null
   meta?: Record<string, unknown>
 }

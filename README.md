@@ -122,6 +122,7 @@ interface Unit {
   } | null
   leaseTerm?: number | string | null
   outdoor?: string | null
+  building?: string | null       // building name: card tag, table column, building filter
   meta?: Record<string, unknown>  // escape hatch for custom slot data
 }
 ```
@@ -138,6 +139,8 @@ interface Unit {
 | `view` | `'card' \| 'list'` | — | Controlled view mode |
 | `onViewChange` | `(v: ViewMode) => void` | — | View change callback |
 | `enableViewToggle` | `boolean` | `true` | Show view toggle control |
+| `showUnitTypeFilter` | `boolean` | `false` | Show the unit type selector (desktop) |
+| `showBuildingFilter` | `boolean` | `false` | Show the building selector when units have 2+ distinct `building` values |
 | `pageSize` | `number` | `25` | Max units to display |
 | `skeletonCount` | `number` | `10` | Number of skeleton cards |
 | `priceStep` | `number` | `50` | Price filter step |
@@ -227,6 +230,11 @@ All user-facing strings are injectable:
     clearFilters: 'Clear',
     filtersTitle: 'Filters', // mobile filters panel header
     showResults: 'Show results', // closes the mobile filters panel
+    buildingAllLabel: 'Any', // building selector "all" option
+    buildingLabel: 'Building', // list view column header
+    buildingFilterTitle: 'Building:', // captions above the control groups ('' = none)
+    unitTypeFilterTitle: 'Unit Type:',
+    viewTitle: 'View:',
   }}
   units={units}
 />
