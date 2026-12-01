@@ -23,6 +23,26 @@
   display: none;
 }
 
+/* Higher specificity than .ul-grid-control-group, which shares the element */
+.ul-grid-controls > .ul-grid-controls-building {
+  display: none;
+}
+
+.ul-grid-control-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ul-space-4);
+}
+
+.ul-grid-control-title {
+  font-family: var(--ul-font-family);
+  font-size: var(--ul-font-size-base);
+  font-weight: var(--ul-font-weight-medium);
+  line-height: 1;
+  color: var(--ul-color-text-muted);
+}
+
 .ul-grid-controls-right {
   width: 100%;
   display: flex;
@@ -118,6 +138,9 @@
 
   .ul-grid-grid {
     min-height: 495px;
+    /* Keep rows at their content height: otherwise a single row stretches to the min-height and
+       a no-media card (height: auto) grows past its image-card neighbours */
+    align-content: start;
     gap: var(--ul-grid-gap);
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
@@ -125,6 +148,10 @@
   .ul-grid-controls-left {
     display: flex;
     align-items: center;
+  }
+
+  .ul-grid-controls > .ul-grid-controls-building {
+    display: flex;
   }
 
   .ul-grid-controls-right {

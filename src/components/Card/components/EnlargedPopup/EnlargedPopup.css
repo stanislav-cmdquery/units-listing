@@ -322,3 +322,26 @@ button.ul-enlarged-price-net:hover {
     color: var(--ul-color-price-text);
   }
 }
+
+/* Building name in the bottom-left corner of the image area, as on the card */
+.ul-enlarged-building {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  /* Block, not flex: text-overflow only truncates text in a block container */
+  display: block;
+  height: 44px;
+  padding: 0 16px;
+  background-color: var(--ul-color-surface-alt);
+  color: var(--ul-color-text-muted);
+  font-family: var(--ul-font-family);
+  font-size: var(--ul-font-size-base);
+  font-weight: var(--ul-font-weight-medium);
+  line-height: 44px;
+  max-width: calc(50% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}

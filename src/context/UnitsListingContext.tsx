@@ -13,6 +13,13 @@ export interface UnitsListingLabels {
   priceLabel: string
   outdoorLabel: string
   unitTypeAllLabel: string
+  // Optional so consumers typing a full labels object keep compiling; defaults fill them in
+  buildingAllLabel?: string
+  buildingLabel?: string
+  /** Captions above the control groups; an empty string renders no caption */
+  buildingFilterTitle?: string
+  unitTypeFilterTitle?: string
+  viewTitle?: string
   bookTour: string
   copyLink: string
   emptyTitle: string
@@ -26,12 +33,17 @@ export interface UnitsListingLabels {
   retry: string
 }
 
-export const defaultLabels: UnitsListingLabels = {
+export const defaultLabels: Required<UnitsListingLabels> = {
   filtersTitle: 'Filters',
   bathLabel: 'Baths',
   priceLabel: 'Price',
   outdoorLabel: 'Outdoor',
   unitTypeAllLabel: 'All',
+  buildingAllLabel: 'Any',
+  buildingLabel: 'Building',
+  buildingFilterTitle: '',
+  unitTypeFilterTitle: '',
+  viewTitle: '',
   bookTour: 'Book Tour',
   copyLink: 'Copy',
   emptyTitle: 'No units available',
@@ -46,7 +58,9 @@ export const defaultLabels: UnitsListingLabels = {
 }
 
 export interface UnitsListingConfig {
-  labels: UnitsListingLabels
+  labels: Required<UnitsListingLabels>
+  /** Building tag on cards and the lightbox, Building column in the table */
+  showBuilding: boolean
   ImageComponent: ImageComponent
   CopyIconComponent: CopyIconComponent
   motion: MotionAdapter
@@ -58,6 +72,7 @@ export interface UnitsListingConfig {
 }
 
 export interface UnitsListingConfigInput {
+  showBuilding?: boolean
   labels?: Partial<UnitsListingLabels>
   ImageComponent?: ImageComponent
   CopyIconComponent?: CopyIconComponent
@@ -71,6 +86,7 @@ export interface UnitsListingConfigInput {
 
 const UnitsListingContext = createContext<UnitsListingConfig>({
   labels: defaultLabels,
+  showBuilding: false,
   ImageComponent: DefaultImage,
   CopyIconComponent: DefaultCopyIcon,
   motion: defaultMotionAdapter,
@@ -88,6 +104,7 @@ export function UnitsListingProvider({
 }) {
   const merged: UnitsListingConfig = {
     labels: { ...defaultLabels, ...value.labels },
+    showBuilding: value.showBuilding ?? false,
     ImageComponent: value.ImageComponent ?? DefaultImage,
     CopyIconComponent: value.CopyIconComponent ?? DefaultCopyIcon,
     motion: value.motion ?? defaultMotionAdapter,

@@ -87,10 +87,10 @@ type Props = {
 
 export function UnitCard({ unit, className }: Props) {
   const config = useUnitsListingConfig()
-  const { ImageComponent, motion: motionAdapter, onBookTour, renderBookTourModal } = config
+  const { ImageComponent, motion: motionAdapter, onBookTour, renderBookTourModal, showBuilding } = config
   const MotionDiv = motionAdapter.div
 
-  const { id, unitNumber, beds, baths, price, images, floorPlan, floorPlanUrl, concession, leaseTerm } = unit
+  const { id, unitNumber, beds, baths, price, images, floorPlan, floorPlanUrl, concession, leaseTerm, building } = unit
   const priceNet = price.net
   const priceGross = price.gross
 
@@ -239,6 +239,8 @@ export function UnitCard({ unit, className }: Props) {
             </div>
           </>
         )}
+
+        {showBuilding && building && <span className="ul-card-building">{building}</span>}
 
         {showPopup && (
           <ConcessionPopup

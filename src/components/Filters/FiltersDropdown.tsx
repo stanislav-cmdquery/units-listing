@@ -27,6 +27,10 @@ type Props = {
   onToggleOutdoor: (v: string) => void
   onClear: () => void
   isActive: boolean
+  /** Building section; rendered only with two or more options */
+  buildingOptions?: string[]
+  buildingFilter?: string | null
+  onBuildingChange?: (building: string | null) => void
 }
 
 function getBathLabel(bath: number): string {
@@ -46,6 +50,9 @@ export function FiltersDropdown({
   onToggleOutdoor,
   onClear,
   isActive,
+  buildingOptions = [],
+  buildingFilter = null,
+  onBuildingChange,
 }: Props) {
   const { labels } = useUnitsListingConfig()
   const [isOpen, setIsOpen] = useState(false)
@@ -64,6 +71,14 @@ export function FiltersDropdown({
   const bathButtonOptions: { value: BathFilter; label: string }[] = [
     { value: 'all', label: 'All' },
     ...bathOptions.map((b) => ({ value: b as BathFilter, label: getBathLabel(b) })),
+  ]
+
+  // ButtonGroup values can't be null, so '' stands for "any building" (names are never empty)
+  const ANY_BUILDING = ''
+  const showBuilding = onBuildingChange != null && buildingOptions.length > 1
+  const buildingButtonOptions = [
+    { value: ANY_BUILDING, label: labels.buildingAllLabel },
+    ...buildingOptions.map((b) => ({ value: b, label: b })),
   ]
 
   const handleClear = () => {
@@ -104,6 +119,18 @@ export function FiltersDropdown({
               </svg>
             </button>
           </div>
+
+          {showBuilding && (
+            <div className="ul-filters-section">
+              <div className="ul-filters-section-label">{labels.buildingLabel}</div>
+              <ButtonGroup
+                options={buildingButtonOptions}
+                value={buildingFilter ?? ANY_BUILDING}
+                onChange={(v) => onBuildingChange(v === ANY_BUILDING ? null : v)}
+                className="ul-filters-building-group"
+              />
+            </div>
+          )}
 
           <div className="ul-filters-section">
             <div className="ul-filters-section-label">Bathrooms</div>

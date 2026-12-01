@@ -328,3 +328,10 @@
     min-width: 100%;
   }
 }
+
+/* Non-sortable header: same 20px line box as the sortable ones with their caret icon */
+.ul-table-header-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+}

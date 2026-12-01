@@ -17,6 +17,7 @@ export interface UnitsFilterState {
   priceMaxStr: string
   outdoorFilter: string[]
   unitTypeFilter: number[]
+  buildingFilter?: string | null
 }
 
 export interface UnitsFilterConfig {

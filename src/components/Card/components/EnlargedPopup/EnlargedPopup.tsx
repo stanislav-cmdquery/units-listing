@@ -59,7 +59,7 @@ export function EnlargedPopup({
   onPrev,
   onNext,
 }: Props) {
-  const { motion: motionAdapter, onBookTour, renderBookTourModal } = useUnitsListingConfig()
+  const { motion: motionAdapter, onBookTour, renderBookTourModal, showBuilding } = useUnitsListingConfig()
   const MotionDiv = motionAdapter.div
   const [showPriceInfo, setShowPriceInfo] = useState(false)
   const [showBookModal, setShowBookModal] = useState(false)
@@ -234,6 +234,8 @@ export function EnlargedPopup({
               )
             })}
           </MotionDiv>
+
+          {showBuilding && unit.building && <span className="ul-enlarged-building">{unit.building}</span>}
 
           {showPriceInfo && (
             <ConcessionPopup
