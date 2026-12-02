@@ -69,9 +69,10 @@ export function UnitsGrid({
     clearDropdown,
   } = useUnitsFilter(units, config.priceStep)
 
-  // The panel's Clear also resets the building section it shows
+  // The panel's Clear also resets the beds and building sections it shows
   const handleDropdownClear = () => {
     clearDropdown()
+    if (showUnitTypeFilter) clearUnitTypeFilter()
     if (showBuildingFilter) setBuildingFilter(null)
   }
 
@@ -127,6 +128,9 @@ export function UnitsGrid({
               onToggleOutdoor={toggleOutdoor}
               onClear={handleDropdownClear}
               isActive={isDropdownActive || (showBuildingFilter && buildingFilter != null)}
+              bedOptions={showUnitTypeFilter ? unitTypeOptions : undefined}
+              bedFilter={unitTypeFilter}
+              onToggleBed={showUnitTypeFilter ? toggleUnitType : undefined}
               buildingOptions={showBuildingFilter ? buildingOptions : undefined}
               buildingFilter={buildingFilter}
               onBuildingChange={showBuildingFilter ? setBuildingFilter : undefined}

@@ -214,6 +214,42 @@
   flex-shrink: 0;
 }
 
+.ul-filters-beds-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.ul-filters-beds-item {
+  font-family: var(--ul-font-family);
+  font-style: normal;
+  min-width: 50px;
+  height: 40px;
+  display: flex;
+  padding: 8px 16px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 200px;
+  border: 1px solid var(--ul-color-text);
+  background: transparent;
+  color: var(--ul-color-text);
+  font-size: var(--ul-font-size-base);
+  font-weight: var(--ul-font-weight-medium);
+  line-height: 110%;
+  cursor: pointer;
+  transition: all var(--ul-transition);
+}
+
+.ul-filters-beds-item:hover:not(.ul-filters-beds-item-active) {
+  background-color: rgba(45, 35, 46, 0.08);
+}
+
+.ul-filters-beds-item-active {
+  background-color: var(--ul-color-price-text);
+  border-color: var(--ul-color-price-text);
+  color: var(--ul-color-accent-contrast);
+}
+
 .ul-filters-outdoor-group {
   display: flex;
   flex-wrap: wrap;
@@ -297,6 +333,11 @@
 
   .ul-filters-header,
   .ul-filters-apply-btn {
+    display: none;
+  }
+
+  /* The unit-type pills outside the panel cover beds on desktop */
+  .ul-filters-section-beds {
     display: none;
   }
 

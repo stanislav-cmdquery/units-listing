@@ -27,10 +27,18 @@ type Props = {
   onToggleOutdoor: (v: string) => void
   onClear: () => void
   isActive: boolean
+  /** Beds section, a mobile-only twin of the unit-type pills that sit outside the panel on desktop */
+  bedOptions?: number[]
+  bedFilter?: number[]
+  onToggleBed?: (beds: number) => void
   /** Building section; rendered only with two or more options */
   buildingOptions?: string[]
   buildingFilter?: string | null
   onBuildingChange?: (building: string | null) => void
+}
+
+function getBedLabel(beds: number): string {
+  return beds === 0 ? 'Studio' : `${beds}-Bed`
 }
 
 function getBathLabel(bath: number): string {
@@ -50,6 +58,9 @@ export function FiltersDropdown({
   onToggleOutdoor,
   onClear,
   isActive,
+  bedOptions = [],
+  bedFilter = [],
+  onToggleBed,
   buildingOptions = [],
   buildingFilter = null,
   onBuildingChange,
@@ -75,6 +86,7 @@ export function FiltersDropdown({
 
   // ButtonGroup values can't be null, so '' stands for "any building" (names are never empty)
   const ANY_BUILDING = ''
+  const showBeds = onToggleBed != null && bedOptions.length > 0
   const showBuilding = onBuildingChange != null && buildingOptions.length > 1
   const buildingButtonOptions = [
     { value: ANY_BUILDING, label: labels.buildingAllLabel },
@@ -119,6 +131,28 @@ export function FiltersDropdown({
               </svg>
             </button>
           </div>
+
+          {showBeds && (
+            <div className="ul-filters-section ul-filters-section-beds">
+              <div className="ul-filters-section-label">{labels.bedsLabel}</div>
+              <div className="ul-filters-beds-group">
+                {bedOptions.map((beds) => {
+                  const active = bedFilter.includes(beds)
+                  return (
+                    <button
+                      key={beds}
+                      type="button"
+                      className={clsx('ul-filters-beds-item', active && 'ul-filters-beds-item-active')}
+                      aria-pressed={active}
+                      onClick={() => onToggleBed(beds)}
+                    >
+                      {getBedLabel(beds)}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
 
           {showBuilding && (
             <div className="ul-filters-section">

@@ -15,6 +15,7 @@ export interface UnitsListingLabels {
   unitTypeAllLabel: string
   // Optional so consumers typing a full labels object keep compiling; defaults fill them in
   buildingAllLabel?: string
+  bedsLabel?: string
   buildingLabel?: string
   /** Captions above the control groups; an empty string renders no caption */
   buildingFilterTitle?: string
@@ -40,6 +41,7 @@ export const defaultLabels: Required<UnitsListingLabels> = {
   outdoorLabel: 'Outdoor',
   unitTypeAllLabel: 'All',
   buildingAllLabel: 'Any',
+  bedsLabel: 'Beds',
   buildingLabel: 'Building',
   buildingFilterTitle: '',
   unitTypeFilterTitle: '',
