@@ -1,6 +1,6 @@
 {
   "name": "@cmdquery/units-listing",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Themeable units listing UI component for apartment/condo listings",
   "type": "module",
   "sideEffects": [
